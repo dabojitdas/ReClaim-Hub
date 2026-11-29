@@ -63,3 +63,42 @@ int choose(string title, string list[], int n, string hints[] = NULL)
     }
     return x;
 }
+
+// 1. ARRAY
+string categories[NC] = {"Electronics", "Accessories", "Books", "Clothes", "Academic", "Others"};
+string catExamples[NC] = {
+    "Phone, Watch, Calculator",
+    "Wallet, Keys, Sunglasses",
+    "Physics, Chemistry, Math",
+    "Jacket, Hoodie, Cap",
+    "ID Card, Notebook, Lab Coat",
+    "Water Bottle, Umbrella, Bag"};
+
+string zones[NZ] = {
+    "Building 1",
+    "Building 2",
+    "Building 3",
+    "Building 4",
+    "Building 5",
+    "Library (B3, 3rd Floor)",
+    "Reading Room (B3, 4th Floor)",
+    "Canteen (B3, 10th Floor)",
+    "Admission Office (B1, Ground Floor)"};
+
+int zoneLost[NZ] = {0}; // lost reports per zone (for the hotspot)
+
+// 5. GRAPH: adjacency matrix (1 = zones are directly connected)
+// B1-B2-B3 sequential; B4 & B5 separate;
+// Library(3F), Reading Room(4F), Canteen(10F) in B3; Admission Office(GF) in B1
+int graph[NZ][NZ] = {
+    // B1 B2 B3 B4 B5 Lib RR Can Adm
+    {0, 1, 0, 0, 0, 0, 0, 0, 1}, // 0: Building 1       -> B2, Admission Office
+    {1, 0, 1, 0, 0, 0, 0, 0, 0}, // 1: Building 2       -> B1, B3
+    {0, 1, 0, 0, 0, 1, 1, 1, 0}, // 2: Building 3       -> B2, Library, Reading Room, Canteen
+    {0, 0, 0, 0, 0, 0, 0, 0, 0}, // 3: Building 4       -> Separate
+    {0, 0, 0, 0, 0, 0, 0, 0, 0}, // 4: Building 5       -> Separate
+    {0, 0, 1, 0, 0, 0, 1, 0, 0}, // 5: Library (B3 3F)  -> B3, Reading Room
+    {0, 0, 1, 0, 0, 1, 0, 1, 0}, // 6: Reading Rm (4F)  -> B3, Library, Canteen
+    {0, 0, 1, 0, 0, 0, 1, 0, 0}, // 7: Canteen (B3 10F) -> B3, Reading Room
+    {1, 0, 0, 0, 0, 0, 0, 0, 0}  // 8: Admission (B1)   -> B1
+};
